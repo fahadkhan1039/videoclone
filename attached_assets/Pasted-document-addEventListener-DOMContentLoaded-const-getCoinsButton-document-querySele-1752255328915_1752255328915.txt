@@ -1,0 +1,138 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const getCoinsButton = document.querySelector('.get-coins-button');
+    const purchaseModal = document.getElementById('purchaseModal');
+    const closeButton = document.querySelector('.close-button');
+    const tiktokUsernameInput = document.getElementById('tiktokUsername');
+    const numCoinsInput = document.getElementById('numCoins');
+    const totalPriceDisplay = document.getElementById('totalPrice');
+    const buyNowButton = document.getElementById('buyNowButton');
+    const usernameError = document.getElementById('usernameError');
+    const coinsError = document.getElementById('coinsError');
+    const initialPrompt = document.getElementById('initialPrompt');
+    const tryUsernames = document.querySelectorAll('.try-user');
+
+    const COIN_PRICE_PER_UNIT = 17.00; // ₦17.00 per coin
+    const MIN_COINS = 100;
+    const MAX_COINS = 50000;
+
+    // --- Modal Visibility ---
+    getCoinsButton.addEventListener('click', () => {
+        purchaseModal.classList.add('active');
+        // Reset form when opening
+        resetForm();
+    });
+
+    closeButton.addEventListener('click', () => {
+        purchaseModal.classList.remove('active');
+    });
+
+    // Close modal if clicking outside the content
+    purchaseModal.addEventListener('click', (event) => {
+        if (event.target === purchaseModal) {
+            purchaseModal.classList.remove('active');
+        }
+    });
+
+    // --- Form Logic ---
+    function validateForm() {
+        let isUsernameValid = false;
+        let isCoinsValid = false;
+        let price = 0;
+
+        // Validate Username
+        if (tiktokUsernameInput.value.trim() === '') {
+            usernameError.textContent = 'Please enter a TikTok username.';
+            tiktokUsernameInput.classList.add('error');
+            isUsernameValid = false;
+        } else if (tiktokUsernameInput.value.trim().length < 3) {
+            usernameError.textContent = 'Username must be at least 3 characters.';
+            tiktokUsernameInput.classList.add('error');
+            isUsernameValid = false;
+        } else {
+            usernameError.textContent = '';
+            tiktokUsernameInput.classList.remove('error');
+            isUsernameValid = true;
+        }
+
+        // Validate Number of Coins
+        const numCoins = parseInt(numCoinsInput.value.trim());
+
+        if (isNaN(numCoins) || numCoinsInput.value.trim() === '') {
+            coinsError.textContent = 'Please enter a number of coins.';
+            numCoinsInput.classList.add('error');
+            isCoinsValid = false;
+            price = 0;
+        } else if (numCoins < MIN_COINS) {
+            coinsError.textContent = `Minimum purchase is ${MIN_COINS} coins.`;
+            numCoinsInput.classList.add('error');
+            isCoinsValid = false;
+            price = numCoins * COIN_PRICE_PER_UNIT; // Still show partial price
+        } else if (numCoins > MAX_COINS) {
+            coinsError.textContent = `Maximum ${MAX_COINS} coins per transaction.`;
+            numCoinsInput.classList.add('error');
+            isCoinsValid = false;
+            price = numCoins * COIN_PRICE_PER_UNIT; // Still show partial price
+        } else {
+            coinsError.textContent = '';
+            numCoinsInput.classList.remove('error');
+            isCoinsValid = true;
+            price = numCoins * COIN_PRICE_PER_UNIT;
+        }
+
+        // Update Total Price Display
+        totalPriceDisplay.textContent = `₦ ${price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+        // Enable/Disable Buy Now Button and Initial Prompt
+        if (isUsernameValid && isCoinsValid) {
+            buyNowButton.disabled = false;
+            initialPrompt.style.display = 'none';
+        } else {
+            buyNowButton.disabled = true;
+            initialPrompt.style.display = 'flex'; // Show prompt if not valid
+            if (!isUsernameValid) {
+                initialPrompt.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Enter Username First';
+            } else if (!isCoinsValid) {
+                initialPrompt.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Enter Number of Coins';
+            }
+        }
+    }
+
+    // Event Listeners for Input Changes
+    tiktokUsernameInput.addEventListener('input', validateForm);
+    numCoinsInput.addEventListener('input', validateForm);
+
+    // Initial form validation on load (important if modal starts visible, but not here)
+    // validateForm(); // Call if you want immediate validation on page load
+
+    // Handle "Try popular accounts" clicks
+    tryUsernames.forEach(span => {
+        span.addEventListener('click', () => {
+            tiktokUsernameInput.value = span.textContent;
+            validateForm(); // Re-validate after setting username
+        });
+    });
+
+    // Handle Buy Now button click (for demonstration)
+    buyNowButton.addEventListener('click', () => {
+        if (!buyNowButton.disabled) {
+            alert(`Proceeding to purchase ${numCoinsInput.value} coins for TikTok user "${tiktokUsernameInput.value.trim()}" at a total of ₦${(parseFloat(numCoinsInput.value) * COIN_PRICE_PER_UNIT).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`);
+            // In a real application, you would integrate with a payment gateway here (e.g., SquadCo)
+            purchaseModal.classList.remove('active'); // Close modal after action
+            resetForm(); // Reset form for next purchase
+        }
+    });
+
+    // Function to reset form state
+    function resetForm() {
+        tiktokUsernameInput.value = '';
+        numCoinsInput.value = '';
+        usernameError.textContent = '';
+        coinsError.textContent = '';
+        tiktokUsernameInput.classList.remove('error');
+        numCoinsInput.classList.remove('error');
+        totalPriceDisplay.textContent = '₦ 0.00';
+        buyNowButton.disabled = true;
+        initialPrompt.style.display = 'flex';
+        initialPrompt.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Enter Username First';
+    }
+});

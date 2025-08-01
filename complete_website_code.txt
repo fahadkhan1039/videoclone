@@ -1,0 +1,1157 @@
+COMPLETE TIKTOK COIN PURCHASE WEBSITE CODE
+=============================================
+
+This file contains all the code for the TikTok coin purchase website with SquadCo payment integration.
+
+=============================================
+1. CLIENT/INDEX.HTML
+=============================================
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
+    <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js"></script>
+  </body>
+</html>
+
+=============================================
+2. CLIENT/SRC/MAIN.TSX
+=============================================
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import "./index.css";
+
+createRoot(document.getElementById("root")!).render(<App />);
+
+=============================================
+3. CLIENT/SRC/APP.TSX
+=============================================
+import { Switch, Route } from "wouter";
+import { queryClient } from "./lib/queryClient";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import Home from "@/pages/home";
+import NotFound from "@/pages/not-found";
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/" component={Home} />
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Router />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;
+
+=============================================
+4. CLIENT/SRC/INDEX.CSS
+=============================================
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Simple TikTok colors */
+  --bg-primary: #000000;
+  --bg-card: #ffffff;
+  --accent-primary: #fe2c55;
+  --accent-secondary: #25f4ee;
+  --text-primary: #ffffff;
+  --text-dark: #1a1a1a;
+  --gray-light: #f5f5f5;
+  
+  /* Shadcn variables */
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 98%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(0, 0%, 10%);
+  --primary: hsl(349, 97%, 58%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 96%);
+  --muted-foreground: hsl(0, 0%, 45%);
+  --border: hsl(0, 0%, 89%);
+  --input: hsl(0, 0%, 89%);
+  --ring: hsl(349, 97%, 58%);
+  --radius: 0.75rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Simple card */
+.simple-card {
+  background: var(--bg-card);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  color: var(--text-dark);
+  border: 1px solid #f0f0f0;
+  width: 100%;
+  max-width: 350px;
+}
+
+/* Simple button */
+.btn-simple {
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  border-radius: 0.75rem;
+  padding: 1rem 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.btn-simple:hover {
+  background: #ff0050;
+  transform: translateY(-1px);
+}
+
+.btn-simple:active {
+  transform: translateY(0);
+}
+
+/* Simple input */
+.input-simple {
+  background: var(--gray-light);
+  border: 2px solid #e5e5e5;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  font-size: 1rem;
+  color: var(--text-dark);
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.input-simple:focus {
+  border-color: var(--accent-primary);
+  outline: none;
+}
+
+/* Hero section - properly centered */
+.hero-simple {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Coin image */
+.coin-image {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: #a0a0a0;
+  margin-bottom: 3rem;
+  max-width: 600px;
+}
+
+.tiktok-gradient {
+  background: linear-gradient(45deg, #fe2c55, #25f4ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Price display */
+.price-simple {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin: 1rem 0;
+}
+
+/* Package selection */
+.package-simple {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.package-btn {
+  background: #f5f5f5;
+  border: 2px solid #e5e5e5;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.package-btn.selected {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: white;
+}
+
+.package-btn:hover {
+  border-color: var(--accent-primary);
+}
+
+/* Loading spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.125rem;
+  }
+  
+  .simple-card {
+    padding: 1.5rem;
+    margin: 0 1rem;
+  }
+  
+  .btn-simple {
+    width: 100%;
+    padding: 1.25rem;
+  }
+  
+  .package-simple {
+    justify-content: center;
+  }
+  
+  .package-btn {
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+  }
+  
+  .price-simple {
+    font-size: 2rem;
+  }
+}
+
+/* Section spacing - properly centered */
+.section-simple {
+  padding: 3rem 1rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Giveaway section - properly centered */
+.giveaway-simple {
+  background: linear-gradient(135deg, #fe2c55, #25f4ee);
+  color: white;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* App container - proper centering */
+.app-container {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Dialog centering fix - target the exact component */
+[data-radix-dialog-content] {
+  position: fixed !important;
+  left: 50% !important;
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0 1rem;
+  }
+  
+  .hero-simple {
+    padding: 2rem 1rem;
+    min-height: 100vh;
+  }
+  
+  .giveaway-simple {
+    padding: 2rem 1.5rem;
+    margin: 2rem 0;
+  }
+  
+  .section-simple {
+    padding: 2rem 1rem;
+  }
+  
+  /* Mobile dialog centering */
+  [data-radix-dialog-content] {
+    width: 95% !important;
+    max-width: 350px !important;
+  }
+}
+
+=============================================
+5. CLIENT/SRC/PAGES/HOME.TSX
+=============================================
+import { useState, useEffect } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+import { Coins, Gift } from "lucide-react";
+import type { InsertCoinOrder } from "@shared/schema";
+import coinImage from "@assets/IMG_7720_1752274414225.webp";
+
+declare global {
+  interface Window {
+    squad: new (config: {
+      key: string;
+      amount: number;
+      currency_code: string;
+      email: string;
+      transaction_ref?: string;
+      onClose: () => void;
+      onSuccess: (response: any) => void;
+      onLoad?: () => void;
+      onError?: (error: any) => void;
+    }) => {
+      setup: () => void;
+      open: () => void;
+    };
+  }
+}
+
+export default function Home() {
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [username, setUsername] = useState("@");
+  const [coinAmount, setCoinAmount] = useState("500");
+  const [giveawayUsername, setGiveawayUsername] = useState("@");
+  const [isSquadLoaded, setIsSquadLoaded] = useState(false);
+  const { toast } = useToast();
+
+  // Load Squad SDK
+  useEffect(() => {
+    const loadSquadScript = () => {
+      if (window.squad) {
+        setIsSquadLoaded(true);
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = 'https://checkout.squadco.com/widget/squad.min.js';
+      script.async = true;
+      script.onload = () => {
+        setTimeout(() => {
+          if (window.squad) {
+            setIsSquadLoaded(true);
+          }
+        }, 100);
+      };
+      script.onerror = () => {
+        toast({
+          title: "Payment Error",
+          description: "Please refresh the page and try again.",
+          variant: "destructive",
+        });
+      };
+      document.head.appendChild(script);
+    };
+
+    loadSquadScript();
+  }, [toast]);
+
+  const queryClient = useQueryClient();
+
+  const createOrderMutation = useMutation({
+    mutationFn: async (order: InsertCoinOrder) => {
+      const response = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(order),
+      });
+      
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Failed to create order');
+      }
+      
+      return response.json();
+    },
+    onSuccess: (data) => {
+      toast({
+        title: "Success!",
+        description: `${data.coinAmount} coins delivered to your account`,
+      });
+      setIsFormOpen(false);
+      setUsername("@");
+      setCoinAmount("500");
+      queryClient.invalidateQueries({ queryKey: ['/api/orders'] });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Order Failed",
+        description: error.message || "Please try again",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const giveawayMutation = useMutation({
+    mutationFn: async (data: { username: string }) => {
+      const response = await fetch('/api/giveaway', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Failed to enter giveaway');
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "You're in!",
+        description: "Good luck winning 100 free coins!",
+      });
+      setGiveawayUsername("@");
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Entry Failed",
+        description: error.message || "Please try again",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const calculatePrice = (coins: number) => {
+    return coins * 17;
+  };
+
+  const handleFormSubmit = () => {
+    if (!username.startsWith('@') || username.length <= 1) {
+      toast({
+        title: "Invalid Username",
+        description: "Enter your TikTok username starting with @",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const coins = parseInt(coinAmount);
+    if (coins < 100 || coins > 50000) {
+      toast({
+        title: "Invalid Amount",
+        description: "Choose between 100 and 50,000 coins",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const amount = calculatePrice(coins);
+    const transactionRef = `tiktok_${Date.now()}`;
+    const customerEmail = `${username.replace('@', '')}@tiktokcoins.temp`;
+    const squadKey = import.meta.env.VITE_SQUAD_PUBLIC_KEY || "pk_1bccc88a4c928dfada65d6d4a7941cf155326328";
+
+    if (!isSquadLoaded || typeof window.squad !== 'function') {
+      toast({
+        title: "Loading...",
+        description: "Please wait a moment and try again",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    try {
+      const squadInstance = new window.squad({
+        key: squadKey,
+        amount: amount * 100,
+        currency_code: "NGN",
+        email: customerEmail,
+        transaction_ref: transactionRef,
+        onLoad: () => {
+          console.log("Payment loaded");
+        },
+        onClose: () => {
+          console.log("Payment closed");
+        },
+        onSuccess: (response) => {
+          toast({
+            title: "Payment Complete!",
+            description: "Processing your coins...",
+          });
+          createOrderMutation.mutate({
+            tiktokUsername: username,
+            coinAmount: coins,
+            totalPrice: amount * 100,
+            transactionRef: transactionRef,
+          });
+        },
+        onError: (error) => {
+          toast({
+            title: "Payment Failed",
+            description: "Please try again",
+            variant: "destructive",
+          });
+        }
+      });
+
+      squadInstance.setup();
+      squadInstance.open();
+    } catch (error) {
+      toast({
+        title: "Payment Error",
+        description: "Please try again",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleGiveawaySubmit = () => {
+    if (!giveawayUsername.startsWith('@') || giveawayUsername.length <= 1) {
+      toast({
+        title: "Invalid Username",
+        description: "Enter your TikTok username starting with @",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    giveawayMutation.mutate({ username: giveawayUsername });
+  };
+
+  const quickSelect = (coins: number) => {
+    setCoinAmount(coins.toString());
+  };
+
+  return (
+    <div style={{
+      width: '100vw',
+      minHeight: '100vh',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      margin: 0,
+      padding: 0
+    }}>
+      {/* Main Hero Section */}
+      <div style={{
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        padding: '2rem 1rem',
+        width: '100%',
+        maxWidth: '600px',
+        margin: 0,
+        boxSizing: 'border-box'
+      }}>
+        <div className="mb-4">
+          <img 
+            src={coinImage} 
+            alt="TikTok Coins" 
+            className="coin-image"
+          />
+        </div>
+        <h1 className="hero-title">
+          Buy <span className="tiktok-gradient">TikTok Coins</span>
+        </h1>
+        <p className="hero-subtitle">
+          Fast, simple, and secure. Get your coins in seconds.
+        </p>
+        
+        <div style={{ 
+          width: '100%', 
+          textAlign: 'center',
+          margin: '2rem 0'
+        }}>
+          <button 
+            onClick={() => setIsFormOpen(true)}
+            style={{
+              padding: '1rem 2rem',
+              background: '#fe2c55',
+              color: 'white',
+              border: 'none',
+              borderRadius: '0.75rem',
+              fontSize: '1rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              justifyContent: 'center'
+            }}
+          >
+            <Coins className="w-5 h-5" />
+            Buy Coins Now
+          </button>
+        </div>
+      </div>
+
+      {/* Simple Giveaway Section */}
+      <div className="section-simple">
+        <div className="giveaway-simple">
+          <div className="text-4xl mb-4">🎁</div>
+          <h2 className="text-2xl font-bold mb-3">Free Coins Daily</h2>
+          <p className="mb-6">Enter to win 100 free coins!</p>
+          
+          <div className="space-y-3 max-w-sm mx-auto">
+            <input
+              type="text"
+              placeholder="@your_tiktok_username"
+              value={giveawayUsername}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (!value.startsWith('@')) {
+                  setGiveawayUsername('@' + value);
+                } else {
+                  setGiveawayUsername(value);
+                }
+              }}
+              className="input-simple"
+            />
+            <div style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
+              <button 
+                onClick={handleGiveawaySubmit}
+                disabled={giveawayMutation.isPending}
+                style={{
+                  margin: 0,
+                  padding: '1rem 2rem',
+                  background: 'rgba(255, 255, 255, 0.2)',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '0.75rem',
+                  fontSize: '1rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  justifyContent: 'center',
+                  width: '100%',
+                  maxWidth: '300px'
+                }}
+              >
+                {giveawayMutation.isPending ? (
+                  <div className="spinner"></div>
+                ) : (
+                  <>
+                    <Gift className="w-5 h-5" />
+                    Enter Now
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Purchase Dialog */}
+      <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+        <DialogContent className="simple-card w-full max-w-[350px]">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold text-center mb-4">
+              Buy TikTok Coins
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium mb-2">TikTok Username</label>
+              <input
+                type="text"
+                placeholder="@your_username"
+                value={username}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  if (!value.startsWith('@')) {
+                    setUsername('@' + value);
+                  } else {
+                    setUsername(value);
+                  }
+                }}
+                className="input-simple"
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium mb-2">Coin Amount</label>
+              <input
+                type="number"
+                placeholder="Enter amount"
+                value={coinAmount}
+                onChange={(e) => setCoinAmount(e.target.value)}
+                min="100"
+                max="50000"
+                className="input-simple"
+              />
+            </div>
+
+            {/* Quick Select */}
+            <div className="package-simple">
+              {[500, 1000, 2000, 5000].map((amount) => (
+                <button
+                  key={amount}
+                  onClick={() => quickSelect(amount)}
+                  className={`package-btn ${coinAmount === amount.toString() ? 'selected' : ''}`}
+                >
+                  {amount.toLocaleString()}
+                </button>
+              ))}
+            </div>
+
+            {/* Price Display */}
+            {coinAmount && parseInt(coinAmount) >= 100 && (
+              <div className="text-center">
+                <div className="price-simple">
+                  ₦{calculatePrice(parseInt(coinAmount) || 0).toLocaleString()}
+                </div>
+                <p className="text-sm text-gray-500">₦17 per coin</p>
+              </div>
+            )}
+            
+            <button 
+              onClick={handleFormSubmit}
+              disabled={createOrderMutation.isPending || !username || !coinAmount}
+              className="btn-simple"
+            >
+              {createOrderMutation.isPending ? (
+                <div className="spinner"></div>
+              ) : (
+                'Pay Now'
+              )}
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+=============================================
+6. SERVER/INDEX.TS
+=============================================
+import express, { type Request, Response, NextFunction } from "express";
+import { registerRoutes } from "./routes";
+import { setupVite, serveStatic, log } from "./vite";
+
+const app = express();
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+
+app.use((req, res, next) => {
+  const start = Date.now();
+  const path = req.path;
+  let capturedJsonResponse: Record<string, any> | undefined = undefined;
+
+  const originalResJson = res.json;
+  res.json = function (bodyJson, ...args) {
+    capturedJsonResponse = bodyJson;
+    return originalResJson.apply(res, [bodyJson, ...args]);
+  };
+
+  res.on("finish", () => {
+    const duration = Date.now() - start;
+    if (path.startsWith("/api")) {
+      let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
+      if (capturedJsonResponse) {
+        logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
+      }
+
+      if (logLine.length > 80) {
+        logLine = logLine.slice(0, 79) + "…";
+      }
+
+      log(logLine);
+    }
+  });
+
+  next();
+});
+
+(async () => {
+  const server = await registerRoutes(app);
+
+  app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
+    const status = err.status || err.statusCode || 500;
+    const message = err.message || "Internal Server Error";
+
+    res.status(status).json({ message });
+    throw err;
+  });
+
+  // importantly only setup vite in development and after
+  // setting up all the other routes so the catch-all route
+  // doesn't interfere with the other routes
+  if (app.get("env") === "development") {
+    await setupVite(app, server);
+  } else {
+    serveStatic(app);
+  }
+
+  // ALWAYS serve the app on the port specified in the environment variable PORT
+  // Other ports are firewalled. Default to 5000 if not specified.
+  // this serves both the API and the client.
+  // It is the only port that is not firewalled.
+  const port = parseInt(process.env.PORT || '5000', 10);
+  server.listen({
+    port,
+    host: "0.0.0.0",
+    reusePort: true,
+  }, () => {
+    log(`serving on port ${port}`);
+  });
+})();
+
+=============================================
+7. SERVER/ROUTES.TS
+=============================================
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { insertCoinOrderSchema, insertGiveawayEntrySchema } from "@shared/schema";
+import { z } from "zod";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Create coin order endpoint
+  app.post("/api/orders", async (req, res) => {
+    try {
+      const validatedData = insertCoinOrderSchema.parse(req.body);
+      
+      // Check if transaction ref already exists to prevent duplicates
+      const existingOrder = await storage.getCoinOrderByTransactionRef(validatedData.transactionRef);
+      if (existingOrder) {
+        return res.status(409).json({ 
+          message: "Transaction already processed" 
+        });
+      }
+
+      const order = await storage.createCoinOrder(validatedData);
+      res.status(201).json({ 
+        message: "Order created successfully", 
+        order: {
+          id: order.id,
+          tiktokUsername: order.tiktokUsername,
+          coinAmount: order.coinAmount,
+          totalPrice: order.totalPrice,
+          status: order.status,
+          createdAt: order.createdAt
+        }
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ 
+          message: "Validation error", 
+          errors: error.errors 
+        });
+      }
+      
+      console.error("Error creating coin order:", error);
+      res.status(500).json({ 
+        message: "Internal server error" 
+      });
+    }
+  });
+
+  // Get order by ID endpoint
+  app.get("/api/orders/:id", async (req, res) => {
+    try {
+      const orderId = parseInt(req.params.id);
+      if (isNaN(orderId)) {
+        return res.status(400).json({ 
+          message: "Invalid order ID" 
+        });
+      }
+
+      const order = await storage.getCoinOrder(orderId);
+      if (!order) {
+        return res.status(404).json({ 
+          message: "Order not found" 
+        });
+      }
+
+      res.json({
+        id: order.id,
+        tiktokUsername: order.tiktokUsername,
+        coinAmount: order.coinAmount,
+        totalPrice: order.totalPrice,
+        status: order.status,
+        createdAt: order.createdAt
+      });
+    } catch (error) {
+      console.error("Error fetching order:", error);
+      res.status(500).json({ 
+        message: "Internal server error" 
+      });
+    }
+  });
+
+  // Update order status endpoint (for payment webhooks if needed)
+  app.patch("/api/orders/:id/status", async (req, res) => {
+    try {
+      const orderId = parseInt(req.params.id);
+      if (isNaN(orderId)) {
+        return res.status(400).json({ 
+          message: "Invalid order ID" 
+        });
+      }
+
+      const { status } = req.body;
+      if (!status || typeof status !== "string") {
+        return res.status(400).json({ 
+          message: "Status is required and must be a string" 
+        });
+      }
+
+      const updatedOrder = await storage.updateCoinOrderStatus(orderId, status);
+      if (!updatedOrder) {
+        return res.status(404).json({ 
+          message: "Order not found" 
+        });
+      }
+
+      res.json({
+        message: "Order status updated successfully",
+        order: {
+          id: updatedOrder.id,
+          status: updatedOrder.status
+        }
+      });
+    } catch (error) {
+      console.error("Error updating order status:", error);
+      res.status(500).json({ 
+        message: "Internal server error" 
+      });
+    }
+  });
+
+  // Create giveaway entry endpoint
+  app.post("/api/giveaway", async (req, res) => {
+    try {
+      const validatedData = insertGiveawayEntrySchema.parse(req.body);
+      
+      // Check if username already entered
+      const existingEntry = await storage.getGiveawayEntry(validatedData.tiktokUsername);
+      if (existingEntry) {
+        return res.status(409).json({ 
+          message: "You have already entered the giveaway!" 
+        });
+      }
+
+      const entry = await storage.createGiveawayEntry(validatedData);
+      res.status(201).json({ 
+        message: "Successfully entered into giveaway!", 
+        entry: {
+          id: entry.id,
+          tiktokUsername: entry.tiktokUsername,
+          createdAt: entry.createdAt
+        }
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ 
+          message: "Validation error", 
+          errors: error.errors 
+        });
+      }
+      
+      console.error("Error creating giveaway entry:", error);
+      res.status(500).json({ 
+        message: "Internal server error" 
+      });
+    }
+  });
+
+  // Get all giveaway entries endpoint (for admin)
+  app.get("/api/giveaway", async (req, res) => {
+    try {
+      const entries = await storage.getAllGiveawayEntries();
+      res.json({
+        message: "Giveaway entries retrieved successfully",
+        count: entries.length,
+        entries: entries.map(entry => ({
+          id: entry.id,
+          tiktokUsername: entry.tiktokUsername,
+          createdAt: entry.createdAt
+        }))
+      });
+    } catch (error) {
+      console.error("Error fetching giveaway entries:", error);
+      res.status(500).json({ 
+        message: "Internal server error" 
+      });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
+
+=============================================
+8. SHARED/SCHEMA.TS
+=============================================
+import { pgTable, text, serial, integer, boolean, timestamp } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  username: text("username").notNull().unique(),
+  password: text("password").notNull(),
+});
+
+export const coinOrders = pgTable("coin_orders", {
+  id: serial("id").primaryKey(),
+  tiktokUsername: text("tiktok_username").notNull(),
+  coinAmount: integer("coin_amount").notNull(),
+  totalPrice: integer("total_price").notNull(), // in kobo
+  transactionRef: text("transaction_ref").notNull().unique(),
+  status: text("status").notNull().default("pending"), // pending, completed, failed
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const giveawayEntries = pgTable("giveaway_entries", {
+  id: serial("id").primaryKey(),
+  tiktokUsername: text("tiktok_username").notNull().unique(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertUserSchema = createInsertSchema(users).pick({
+  username: true,
+  password: true,
+});
+
+export const insertCoinOrderSchema = createInsertSchema(coinOrders).pick({
+  tiktokUsername: true,
+  coinAmount: true,
+  totalPrice: true,
+  transactionRef: true,
+}).extend({
+  tiktokUsername: z.string().min(1, "TikTok username is required").regex(/^@[a-zA-Z0-9_.]+$/, "Please enter a valid TikTok username starting with @"),
+  coinAmount: z.number().min(1, "Minimum 1 coin required").max(10000, "Maximum 10,000 coins allowed"),
+  totalPrice: z.number().min(150, "Minimum price is ₦1.50"), // in kobo
+});
+
+export const insertGiveawayEntrySchema = createInsertSchema(giveawayEntries).pick({
+  tiktokUsername: true,
+}).extend({
+  tiktokUsername: z.string().min(1, "TikTok username is required").regex(/^@[a-zA-Z0-9_.]+$/, "Please enter a valid TikTok username starting with @"),
+});
+
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type User = typeof users.$inferSelect;
+export type InsertCoinOrder = z.infer<typeof insertCoinOrderSchema>;
+export type CoinOrder = typeof coinOrders.$inferSelect;
+export type InsertGiveawayEntry = z.infer<typeof insertGiveawayEntrySchema>;
+export type GiveawayEntry = typeof giveawayEntries.$inferSelect;
+
+=============================================
+END OF COMPLETE WEBSITE CODE
+=============================================
+
+SETUP INSTRUCTIONS:
+1. Install dependencies: npm install
+2. Set environment variables (SQUAD_PUBLIC_KEY, SQUAD_SECRET_KEY)
+3. Run development server: npm run dev
+4. Website features:
+   - ₦17 per coin pricing
+   - SquadCo payment integration
+   - Mobile-responsive design
+   - TikTok official colors (#fe2c55, #25f4ee)
+   - Giveaway feature for 100 free coins
+   - Custom coin stack image
+   - Centered layout with proper mobile support
+
+The website is a complete TikTok coin purchasing platform with Nigerian Naira pricing and payment processing through Squad.

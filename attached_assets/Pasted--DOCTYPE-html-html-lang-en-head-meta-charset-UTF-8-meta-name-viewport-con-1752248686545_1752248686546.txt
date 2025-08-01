@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Coin Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="top-section">
+        <div class="logo-and-heading-container">
+            <img src="tiktok-coin-logo.png" alt="TikTok Coin Logo" class="coin-logo">
+            <div class="main-heading-text">
+                <p class="get-text">Get</p>
+                <h1>TikTok Coins</h1>
+                <p class="instantly-text">Instantly</p>
+            </div>
+        </div>
+        <p class="tagline">Buy coins easily in Nigerian Naira. Cheap and Affordable.</p>
+        <button class="get-coins-button">
+            <i class="fas fa-shopping-cart"></i> GET COINS NOW
+        </button>
+    </header>
+
+    <section class="features-section">
+        <div class="feature-box">
+            <div class="icon"><i class="fas fa-bolt"></i></div>
+            <h3>Instant Delivery</h3>
+            <p>Coins delivered to your account within minutes.</p>
+        </div>
+
+        <div class="feature-box">
+            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Secure Payment</h3>
+            <p>Protected by SquadCo's secure payment gateway</p>
+        </div>
+
+        <div class="feature-box">
+            <div class="icon"><i class="fas fa-headset"></i></div>
+            <h3>24/7 Support</h3>
+            <p>Round-the-clock customer support available.</p>
+        </div>
+    </section>
+
+    <section class="packages-section">
+        <h2>Popular Coin Packages</h2>
+        <div class="package-cards-container">
+            <div class="package-card">
+                <p class="coins-count">100 Coins</p>
+                <p class="price">₦1,700.00</p>
+                <p class="price-per-coin">₦17.00 per coin</p>
+            </div>
+
+            <div class="package-card popular-card">
+                <span class="popular-tag">Popular</span>
+                <p class="coins-count">500 Coins</p>
+                <p class="price">₦8,500.00</p>
+                <p class="price-per-coin">₦17.00 per coin</p>
+            </div>
+
+            <div class="package-card">
+                <p class="coins-count">1,000 Coins</p>
+                <p class="price">₦17,000.00</p>
+                <p class="price-per-coin">₦17.00 per coin</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p class="copyright">© 2025 TikTok Coins Store. All rights reserved.</p>
+        <nav>
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms of Service</a>
+            <a href="#" class="footer-link">Support</a>
+        </nav>
+        <p class="powered-by">Secure payments powered by SquadCo</p>
+    </footer>
+
+</body>
+</html>

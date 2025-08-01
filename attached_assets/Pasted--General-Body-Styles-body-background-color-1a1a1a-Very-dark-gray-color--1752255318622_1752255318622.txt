@@ -1,0 +1,604 @@
+/* General Body Styles */
+body {
+    background-color: #1a1a1a; /* Very dark gray */
+    color: #ffffff; /* White text */
+    font-family: 'Inter', sans-serif; /* A modern sans-serif font like Inter, Poppins, or Arial */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Universal box-sizing for easier layout */
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+/* --- Top Section (Landing Page Header) --- */
+.top-section {
+    text-align: center;
+    padding: 60px 20px 40px; /* Top, horizontal, bottom padding */
+    background-color: #1a1a1a; /* Ensure dark background */
+}
+
+.logo-and-heading-container {
+    display: flex;
+    align-items: center; /* Vertically center items */
+    justify-content: center; /* Horizontally center the content */
+    margin-bottom: 25px; /* Space between logo/heading and tagline */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+/* Coin Logo (if using an image) */
+.coin-logo {
+    width: 80px; /* Adjust size as needed */
+    height: auto;
+    margin-right: 25px; /* Space between logo and text */
+    filter: drop-shadow(0 0 5px rgba(231, 76, 60, 0.5)); /* Subtle glow/shadow */
+}
+
+/* Coin Logo (if using a Font Awesome icon) */
+.coin-logo-icon {
+    color: #e74c3c; /* Reddish-orange */
+    font-size: 5em; /* Larger size for the icon */
+    margin-right: 25px;
+    filter: drop-shadow(0 0 5px rgba(231, 76, 60, 0.5)); /* Subtle glow/shadow */
+}
+
+
+.main-heading-text {
+    text-align: left; /* Align text within this div */
+}
+
+.main-heading-text .get-text,
+.main-heading-text .instantly-text {
+    color: #ffffff;
+    font-size: 1.3em; /* Slightly smaller than main heading */
+    margin: 0;
+    line-height: 1; /* Tighten line spacing */
+    font-weight: 500;
+}
+
+.main-heading-text h1 {
+    color: #e74c3c; /* Reddish-orange accent color */
+    font-size: 4em; /* Large size for "TikTok Coins" */
+    margin: 0;
+    line-height: 1.1;
+    font-weight: 700; /* Bold */
+    text-shadow: 0 0 10px rgba(231, 76, 60, 0.3); /* Subtle text shadow */
+}
+
+.tagline {
+    color: #ffffff;
+    font-size: 1.2em;
+    margin-bottom: 40px; /* Space below tagline */
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.get-coins-button {
+    background-color: #e74c3c; /* Reddish-orange button */
+    color: white;
+    padding: 18px 40px;
+    border: none;
+    border-radius: 10px; /* More rounded corners */
+    font-size: 1.3em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px; /* Space between icon and text */
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4); /* Button shadow */
+}
+
+.get-coins-button:hover {
+    background-color: #c0392b; /* Darker red on hover */
+    transform: translateY(-3px); /* Slight lift effect */
+}
+
+.get-coins-button i {
+    font-size: 1.1em;
+}
+
+/* --- Feature Sections --- */
+.features-section {
+    display: flex;
+    justify-content: space-around; /* Distribute items evenly */
+    flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+    padding: 60px 20px;
+    gap: 40px; /* Space between feature boxes */
+    border-top: 1px solid #2a2a2a; /* Subtle separator */
+    border-bottom: 1px solid #2a2a2a; /* Subtle separator */
+}
+
+.feature-box {
+    text-align: center;
+    flex: 1; /* Allows boxes to grow and shrink */
+    min-width: 280px; /* Minimum width for each box before wrapping */
+    max-width: 30%; /* Max width to ensure 3 per row on large screens */
+    padding: 20px;
+    /* background-color: #222222; Removed for cleaner look, relies on main background */
+    border-radius: 10px;
+}
+
+.feature-box .icon {
+    color: #e74c3c; /* Reddish-orange icon color */
+    font-size: 4em; /* Large icon size */
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 8px rgba(231, 76, 60, 0.4)); /* Icon glow */
+}
+
+.feature-box h3 {
+    color: white;
+    font-size: 1.6em;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.feature-box p {
+    color: #cccccc; /* Lighter gray for description */
+    font-size: 1em;
+    line-height: 1.5;
+}
+
+/* --- Popular Coin Packages Section --- */
+.packages-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #1a1a1a;
+}
+
+.packages-section h2 {
+    color: white;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.package-cards-container {
+    display: flex;
+    justify-content: center; /* Center the cards */
+    flex-wrap: wrap;
+    gap: 30px; /* Space between cards */
+}
+
+.package-card {
+    background-color: #2b2b2b; /* Slightly lighter dark gray for card background */
+    border-radius: 12px;
+    padding: 30px;
+    width: 300px; /* Fixed width for consistent card size */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); /* More pronounced shadow */
+    position: relative;
+    border: 1px solid #3a3a3a; /* Subtle border */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.package-card:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.package-card.popular-card {
+    border: 3px solid #e74c3c; /* Highlight for popular card */
+    box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4); /* Glow for popular card */
+}
+
+.popular-tag {
+    position: absolute;
+    top: -18px; /* Adjust to position above the card */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #e74c3c;
+    color: white;
+    padding: 6px 18px;
+    border-radius: 25px;
+    font-size: 0.9em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(231, 76, 60, 0.5);
+}
+
+.package-card .coins-count {
+    color: white;
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.package-card .price {
+    color: #e74c3c; /* Red for price */
+    font-size: 3em;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-shadow: 0 0 8px rgba(231, 76, 60, 0.3);
+}
+
+.package-card .price-per-coin {
+    color: #cccccc; /* Lighter gray for per coin price */
+    font-size: 1em;
+    margin-bottom: 25px;
+}
+
+/* --- Purchase Coins Modal/Overlay --- */
+.purchase-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Dark semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensure it's on top */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.purchase-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.purchase-modal-content {
+    background-color: #2b2b2b; /* Darker background for the modal itself */
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.purchase-modal-overlay.active .purchase-modal-content {
+    transform: translateY(0);
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2em;
+    color: #cccccc;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.close-button:hover {
+    color: #e74c3c;
+}
+
+.purchase-modal-content h2 {
+    color: white;
+    font-size: 2em;
+    margin-bottom: 25px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.purchase-modal-content h2 i {
+    color: #e74c3c;
+    font-size: 1.2em;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: white;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-group label i {
+    color: #e74c3c;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"] {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #3a3a3a; /* Darker input background */
+    border: 1px solid #555555; /* Subtle border */
+    border-radius: 8px;
+    color: white;
+    font-size: 1.1em;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input[type="text"]::placeholder,
+.form-group input[type="number"]::placeholder {
+    color: #888888;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.3); /* Focus ring */
+}
+
+.form-group input.error {
+    border-color: #ff4d4d; /* Red border for error */
+    box-shadow: 0 0 0 3px rgba(255, 77, 77, 0.3);
+}
+
+.suggestion {
+    color: #cccccc;
+    font-size: 0.9em;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.try-user {
+    color: #e74c3c;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-right: 5px;
+    transition: color 0.2s ease;
+}
+
+.try-user:hover {
+    color: #ff6655;
+}
+
+.error-message {
+    color: #ff4d4d; /* Red for error messages */
+    font-size: 0.9em;
+    margin-top: 8px;
+    margin-bottom: 0;
+    min-height: 1.2em; /* Reserve space to prevent layout shifts */
+}
+
+.price-display {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.total-price {
+    color: #2ecc71; /* Green for the price */
+    font-size: 2.8em;
+    font-weight: bold;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(46, 204, 113, 0.5); /* Green glow */
+}
+
+.buy-now-button {
+    background-color: #2ecc71; /* Green for Buy Now button */
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.3em;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+}
+
+.buy-now-button:not(:disabled):hover {
+    background-color: #27ae60; /* Darker green on hover */
+    box-shadow: 0 8px 20px rgba(46, 204, 113, 0.6);
+}
+
+.buy-now-button:disabled {
+    background-color: #4a4a4a; /* Gray out when disabled */
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.initial-prompt {
+    color: #f39c12; /* Orange for warning/initial prompt */
+    font-size: 1em;
+    text-align: center;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.initial-prompt i {
+    color: #f39c12;
+}
+
+/* --- Footer --- */
+.main-footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.9em;
+    background-color: #1a1a1a;
+    border-top: 1px solid #2a2a2a; /* Subtle line at the top of the footer */
+    color: #cccccc;
+}
+
+.main-footer p {
+    margin: 0;
+    padding: 2px 0;
+}
+
+.main-footer .copyright {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.footer-nav {
+    margin-bottom: 10px;
+}
+
+.footer-nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    transition: color 0.2s ease;
+}
+
+.footer-nav a:hover {
+    color: #e74c3c; /* Red on hover */
+}
+
+.main-footer .powered-by {
+    color: rgba(231, 76, 60, 0.7); /* Translucent red */
+    font-size: 0.85em;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .main-heading-text h1 {
+        font-size: 3.5em;
+    }
+    .package-card {
+        width: 280px;
+    }
+    .feature-box {
+        max-width: 45%; /* Two per row on medium screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .top-section {
+        padding: 40px 15px 30px;
+    }
+    .logo-and-heading-container {
+        flex-direction: column; /* Stack logo and text on smaller screens */
+        margin-bottom: 15px;
+    }
+    .coin-logo, .coin-logo-icon {
+        margin-right: 0;
+        margin-bottom: 15px; /* Space between stacked logo and text */
+        font-size: 4em; /* Adjust icon size if stacking */
+    }
+    .main-heading-text {
+        text-align: center; /* Center text when stacked */
+    }
+    .main-heading-text h1 {
+        font-size: 2.8em;
+    }
+    .main-heading-text .get-text,
+    .main-heading-text .instantly-text {
+        font-size: 1.1em;
+    }
+    .tagline {
+        font-size: 1em;
+        margin-bottom: 25px;
+    }
+    .get-coins-button {
+        font-size: 1.1em;
+        padding: 14px 30px;
+    }
+    .features-section {
+        padding: 40px 15px;
+        gap: 30px;
+    }
+    .feature-box {
+        min-width: unset; /* Remove min-width to allow more flexibility */
+        max-width: 100%; /* One per row on smaller screens */
+    }
+    .packages-section {
+        padding: 40px 15px;
+    }
+    .packages-section h2 {
+        font-size: 2em;
+        margin-bottom: 30px;
+    }
+    .package-card {
+        width: 100%; /* Full width on smaller screens */
+        max-width: 320px; /* Max width to prevent overly wide cards */
+    }
+    .purchase-modal-content {
+        padding: 25px;
+    }
+    .purchase-modal-content h2 {
+        font-size: 1.8em;
+    }
+    .total-price {
+        font-size: 2.2em;
+    }
+    .buy-now-button {
+        font-size: 1.1em;
+        padding: 12px 25px;
+    }
+    .footer-nav a {
+        margin: 0 8px;
+        font-size: 0.85em;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-heading-text h1 {
+        font-size: 2.2em;
+    }
+    .main-heading-text .get-text,
+    .main-heading-text .instantly-text {
+        font-size: 0.9em;
+    }
+    .coin-logo, .coin-logo-icon {
+        width: 60px;
+        font-size: 3em;
+    }
+    .get-coins-button {
+        font-size: 1em;
+        padding: 12px 25px;
+    }
+    .features-section {
+        padding: 30px 10px;
+    }
+    .feature-box .icon {
+        font-size: 3em;
+    }
+    .feature-box h3 {
+        font-size: 1.4em;
+    }
+    .packages-section h2 {
+        font-size: 1.8em;
+    }
+    .package-card {
+        padding: 20px;
+    }
+    .package-card .coins-count {
+        font-size: 1.6em;
+    }
+    .package-card .price {
+        font-size: 2.5em;
+    }
+    .purchase-modal-content {
+        padding: 20px;
+    }
+    .purchase-modal-content h2 {
+        font-size: 1.6em;
+    }
+    .total-price {
+        font-size: 1.8em;
+    }
+    .form-group input {
+        font-size: 1em;
+        padding: 10px 12px;
+    }
+    .suggestion {
+        font-size: 0.8em;
+    }
+    .error-message {
+        font-size: 0.8em;
+    }
+}

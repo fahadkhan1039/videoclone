@@ -1,0 +1,283 @@
+body {
+    background-color: #1a1a1a; /* Very dark gray/off-black background */
+    color: #ffffff; /* Default white text color */
+    font-family: 'Arial', sans-serif; /* Clean sans-serif font */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- Header Section (Top with Logo and Main Heading) --- */
+.top-section {
+    text-align: center;
+    padding: 50px 20px 30px; /* Top, horizontal, bottom padding */
+    background-color: #1a1a1a; /* Ensure consistent dark background */
+}
+
+.logo-and-heading-container {
+    display: flex; /* Use flexbox for horizontal alignment of logo and text */
+    align-items: center; /* Vertically align items in the center */
+    justify-content: center; /* Horizontally center the entire container */
+    margin-bottom: 20px; /* Space below this container */
+}
+
+.coin-logo {
+    width: 80px; /* Size of the coin logo */
+    height: auto; /* Maintain aspect ratio */
+    margin-right: 20px; /* Space between logo and text */
+}
+
+.main-heading-text {
+    text-align: left; /* Text inside this div aligns to the left */
+}
+
+.main-heading-text .get-text,
+.main-heading-text .instantly-text {
+    color: #ffffff;
+    font-size: 1.2em; /* Smaller font for 'Get' and 'Instantly' */
+    margin: 0; /* Remove default paragraph margins for tight spacing */
+    line-height: 1; /* Tighten line spacing */
+}
+
+.main-heading-text h1 {
+    color: #e74c3c; /* Reddish-orange accent color for 'TikTok Coins' */
+    font-size: 3.5em; /* Large font size for prominence */
+    margin: 0; /* Remove default heading margins */
+    line-height: 1.1; /* Adjust line height for better appearance */
+    font-weight: bold;
+}
+
+.tagline {
+    color: #ffffff;
+    font-size: 1.1em;
+    margin-bottom: 30px; /* Space below the tagline */
+}
+
+.get-coins-button {
+    background-color: #e74c3c; /* Reddish-orange button background */
+    color: white;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 8px; /* Slightly rounded corners */
+    font-size: 1.2em;
+    cursor: pointer;
+    display: inline-flex; /* Allows icon and text to be on the same line and centered */
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* Space between the icon and text */
+    font-weight: bold;
+    transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.get-coins-button:hover {
+    background-color: #c0392b; /* Darker red on hover */
+}
+
+/* --- Feature Sections (Instant Delivery, Secure Payment, 24/7 Support) --- */
+.features-section {
+    display: flex;
+    justify-content: space-around; /* Distribute items evenly with space around them */
+    flex-wrap: wrap; /* Allow items to wrap to the next line on smaller screens */
+    padding: 40px 20px;
+    gap: 30px; /* Space between feature boxes */
+}
+
+.feature-box {
+    text-align: center;
+    flex: 1; /* Allows boxes to grow and shrink proportionally */
+    min-width: 250px; /* Minimum width for each box before wrapping */
+    max-width: 30%; /* Max width to ensure 3 per row on larger screens */
+}
+
+.feature-box .icon {
+    color: #e74c3c; /* Reddish-orange icon color */
+    font-size: 3.5em; /* Large icon size */
+    margin-bottom: 15px;
+}
+
+.feature-box h3 {
+    color: white;
+    font-size: 1.4em;
+    margin-bottom: 10px;
+}
+
+.feature-box p {
+    color: white;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+/* --- Popular Coin Packages Section --- */
+.packages-section {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #1a1a1a; /* Ensure consistent background */
+}
+
+.packages-section h2 {
+    color: white;
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+.package-cards-container {
+    display: flex;
+    justify-content: center; /* Center the cards horizontally */
+    flex-wrap: wrap; /* Allow cards to wrap */
+    gap: 25px; /* Space between individual cards */
+}
+
+.package-card {
+    background-color: #2b2b2b; /* Slightly lighter dark gray for card background */
+    border-radius: 10px;
+    padding: 25px;
+    width: 280px; /* Fixed width for consistent card size */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+    position: relative; /* Needed for positioning the "Popular" tag */
+    border: 1px solid #3a3a3a; /* Subtle border */
+    display: flex; /* Use flex for internal content alignment */
+    flex-direction: column; /* Stack content vertically */
+    justify-content: center; /* Center content vertically if space allows */
+    align-items: center; /* Center content horizontally */
+}
+
+.package-card.popular-card {
+    border: 2px solid #e74c3c; /* Highlight border for the popular card */
+}
+
+.popular-tag {
+    position: absolute;
+    top: -15px; /* Position above the card */
+    left: 50%;
+    transform: translateX(-50%); /* Center the tag horizontally */
+    background-color: #e74c3c;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap; /* Prevent text from wrapping */
+}
+
+.package-card .coins-count {
+    color: white;
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.package-card .price {
+    color: #e74c3c; /* Red color for the price */
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.package-card .price-per-coin {
+    color: #cccccc; /* Lighter gray for per coin price */
+    font-size: 0.9em;
+    margin-bottom: 20px;
+}
+
+/* --- Footer Section --- */
+.main-footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.9em;
+    background-color: #1a1a1a; /* Consistent background */
+    border-top: 1px solid #2a2a2a; /* Subtle line at the top of the footer */
+}
+
+.main-footer p {
+    margin: 0;
+    padding: 2px 0;
+}
+
+.main-footer .copyright {
+    color: white;
+    margin-bottom: 10px; /* Space below copyright */
+}
+
+.main-footer nav {
+    margin-bottom: 10px; /* Space below navigation links */
+}
+
+.main-footer .footer-link {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px; /* Space between links */
+    transition: color 0.3s ease; /* Smooth hover effect */
+}
+
+.main-footer .footer-link:hover {
+    color: #e74c3c; /* Red on hover */
+}
+
+.main-footer .powered-by {
+    color: rgba(231, 76, 60, 0.7); /* Translucent red */
+    font-size: 0.85em;
+}
+
+/* --- Responsive Adjustments (for smaller screens) --- */
+@media (max-width: 768px) {
+    .logo-and-heading-container {
+        flex-direction: column; /* Stack logo and text vertically on smaller screens */
+        text-align: center;
+    }
+
+    .coin-logo {
+        margin-right: 0;
+        margin-bottom: 15px; /* Space between stacked logo and text */
+    }
+
+    .main-heading-text {
+        text-align: center; /* Center text when stacked */
+    }
+
+    .main-heading-text h1 {
+        font-size: 2.8em; /* Adjust font size for medium screens */
+    }
+
+    .main-heading-text .get-text,
+    .main-heading-text .instantly-text {
+        font-size: 1em;
+    }
+
+    .tagline {
+        font-size: 1em;
+    }
+
+    .get-coins-button {
+        font-size: 1.1em;
+        padding: 12px 25px;
+    }
+
+    .feature-box {
+        max-width: 48%; /* Display 2 feature boxes per row */
+    }
+
+    .package-card {
+        width: 100%; /* Full width for cards on smaller screens */
+        max-width: 300px; /* Max width to prevent overly wide cards */
+    }
+}
+
+@media (max-width: 480px) {
+    .top-section {
+        padding: 40px 15px 20px;
+    }
+    .main-heading-text h1 {
+        font-size: 2.2em; /* Further reduce font size for very small screens */
+    }
+    .feature-box {
+        max-width: 100%; /* Display 1 feature box per row */
+    }
+    .packages-section h2 {
+        font-size: 1.8em;
+    }
+    .package-card .price {
+        font-size: 2em;
+    }
+}

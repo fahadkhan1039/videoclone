@@ -1,0 +1,82 @@
+const express = require('express');
+const CryptoJS = require('crypto-js');
+const axios = require('axios');
+const bodyParser = require('body-parser');
+
+const app = express();
+app.use(bodyParser.json());
+
+// ====== 🔐 VELVPAY CREDENTIALS ======
+const SECRET_KEY = 'SK_LIVE_19a8c74757254dab3aa9117749ac1a721f782527030f3d76d8f38f6c663268c2';
+const PUBLIC_KEY = 'PK_LIVE_4ff2a2be0c647baf1ac5739fb4d07730e164607e49ac128713ed4efc5ad552b0';
+const ENCRYPTION_KEY = '9469f471ce241620aac0fea59c8f58c487041a3dd0ce8d49';
+
+// Replace this with your desired webhook token
+const WEBHOOK_SECRET_TOKEN = 'velvplug_token_2389';
+
+// ====== 🔐 GENERATE AUTH TOKEN ======
+function generateAuthorizationToken(referenceId) {
+  const authString = SECRET_KEY + PUBLIC_KEY + referenceId;
+  const encrypted = CryptoJS.AES.encrypt(
+    authString,
+    CryptoJS.enc.Hex.parse(ENCRYPTION_KEY),
+    {
+      mode: CryptoJS.mode.CBC,
+      padding: CryptoJS.pad.Pkcs7,
+      iv: CryptoJS.enc.Hex.parse('00000000000000000000000000000000')
+    }
+  );
+  return encrypted.toString();
+}
+
+// ===== 📦 PAYMENT ENDPOINT =====
+app.post('/create-payment', async (req, res) => {
+  const referenceId = `VELV-${Date.now()}`;
+  const token = generateAuthorizationToken(referenceId);
+
+  const headers = {
+    'Content-Type': 'application/json',
+    'api-key': token,
+    'public-key': PUBLIC_KEY,
+    'reference-id': referenceId
+  };
+
+  try {
+    const paymentData = {
+      amount: 10000, // in kobo
+      currency: 'NGN',
+      customer: {
+        name: 'John Doe',
+        email: 'john@example.com'
+      }
+    };
+
+    const response = await axios.post('https://api.velvpay.com/v1/payments', paymentData, { headers });
+
+    res.json(response.data);
+  } catch (error) {
+    console.error('Payment failed:', error.response?.data || error.message);
+    res.status(500).send('Payment failed');
+  }
+});
+
+// ===== 🔔 WEBHOOK ENDPOINT =====
+app.post('/velvpay-webhook', (req, res) => {
+  const token = req.headers['webhook-token'];
+  if (token !== WEBHOOK_SECRET_TOKEN) {
+    return res.status(403).send('Invalid token');
+  }
+
+  const payload = req.body;
+  console.log('✅ Webhook received:', payload);
+
+  // Process the payment status here (e.g., update DB, send email, etc.)
+
+  res.status(200).send('Webhook processed');
+});
+
+// ====== 🌐 START SERVER ======
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`✅ VelvPay backend running on port ${PORT}`);
+});

@@ -1,0 +1,612 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #1a1a1a;
+  color: white;
+  line-height: 1.6;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+/* Color variables */
+:root {
+  --accent-primary: #fe2c55;
+  --accent-secondary: #25f4ee;
+  --bg-dark: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --gray-light: #f5f5f5;
+  --text-dark: #333333;
+}
+
+/* Main app container - perfect centering */
+.app-container {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-dark);
+  padding: 1rem;
+}
+
+/* Hero section - centered content */
+.hero-simple {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Typography */
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.tiktok-gradient {
+  background: linear-gradient(45deg, #fe2c55, #25f4ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Coin image with subtle animation */
+.coin-image {
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  margin-bottom: 1.5rem;
+  animation: coin-float 4s ease-in-out infinite;
+}
+
+/* Subtle floating animation for coin */
+@keyframes coin-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  25% {
+    transform: translateY(-3px) scale(1.02);
+  }
+  50% {
+    transform: translateY(-1px) scale(1.04);
+  }
+  75% {
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+
+/* Main button */
+.btn-simple {
+  background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+  color: white;
+  border: none;
+  border-radius: 1rem;
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 2rem;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.025em;
+}
+
+.btn-simple:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(254, 44, 85, 0.3);
+}
+
+/* Giveaway section */
+.giveaway-simple {
+  background: linear-gradient(135deg, #fe2c55, #25f4ee);
+  color: white;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  width: 100%;
+  max-width: 450px;
+  margin: 2rem auto 0;
+}
+
+.giveaway-simple h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.giveaway-simple p {
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+/* Input styles */
+.input-simple {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.75rem;
+  padding: 0.875rem;
+  font-size: 1rem;
+  color: white;
+  width: 100%;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.input-simple:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.input-simple::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Giveaway button */
+.btn-giveaway {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.btn-giveaway:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Modal backdrop blur */
+[data-radix-dialog-overlay] {
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Modal content - Ultra small compact modal */
+[data-radix-dialog-content] {
+  position: fixed !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 200px !important;
+  max-width: 200px !important;
+  min-width: 200px !important;
+  height: auto !important;
+  background: rgba(0, 0, 0, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6) !important;
+  padding: 0.375rem !important;
+  color: white !important;
+  margin: 20px !important;
+}
+
+/* Modal form elements - Ultra compact */
+.modal-input {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.25rem;
+  padding: 0.375rem;
+  font-size: 0.75rem;
+  color: white;
+  width: 100%;
+  margin-bottom: 0.375rem;
+  transition: all 0.3s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.modal-input:focus {
+  border-color: rgba(254, 44, 85, 0.6);
+  outline: none;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(254, 44, 85, 0.2);
+  user-select: text;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+}
+
+.modal-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Quick select buttons - Ultra compact */
+.package-simple {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.125rem;
+  margin-bottom: 0.375rem;
+}
+
+.package-btn {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.25rem;
+  padding: 0.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  color: white;
+  text-align: center;
+  font-size: 0.65rem;
+}
+
+.package-btn.selected {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: white;
+  box-shadow: 0 4px 15px rgba(254, 44, 85, 0.4);
+}
+
+.package-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(254, 44, 85, 0.6);
+}
+
+/* Last row full width */
+.package-simple .package-btn:nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+/* Price display - Ultra compact */
+.price-display {
+  text-align: center;
+  margin: 0.375rem 0;
+  padding: 0.375rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.price-amount {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-bottom: 0.125rem;
+}
+
+.price-rate {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Pay button */
+.btn-pay {
+  background: linear-gradient(45deg, var(--accent-primary), #ff1744);
+  color: white;
+  border: none;
+  border-radius: 1rem;
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-pay:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(254, 44, 85, 0.4);
+}
+
+.btn-pay:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Spinner animation */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Validation message */
+.validation-message {
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  color: #ff6b8a;
+  font-size: 0.875rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  margin-bottom: 1rem;
+}
+
+/* Loading spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .app-container {
+    padding: 1rem;
+  }
+  
+  .hero-simple {
+    padding: 1.5rem 1rem;
+  }
+  
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+  
+  .coin-image {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .btn-simple {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+    min-width: 180px;
+  }
+  
+  .giveaway-simple {
+    padding: 1.5rem 1rem;
+    margin-top: 1.5rem;
+  }
+  
+  .giveaway-simple h3 {
+    font-size: 1.25rem;
+  }
+  
+  [data-radix-dialog-content] {
+    width: 180px !important;
+    max-width: 180px !important;
+    min-width: 180px !important;
+    padding: 0.375rem !important;
+  }
+  
+  .package-simple {
+    gap: 0.375rem;
+  }
+  
+  .package-btn {
+    padding: 0.625rem;
+    font-size: 0.85rem;
+  }
+  
+  .price-amount {
+    font-size: 1.5rem;
+  }
+  
+  .btn-pay {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.75rem;
+  }
+  
+  .coin-image {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .btn-simple {
+    min-width: 160px;
+  }
+  
+  [data-radix-dialog-content] {
+    width: 160px !important;
+    max-width: 160px !important;
+    min-width: 160px !important;
+    padding: 0.25rem !important;
+  }
+}
+
+/* Squad Payment Modal Fix */
+.squad-modal,
+.squad-overlay,
+.squad-widget,
+.squad-payment-modal,
+[class*="squad"],
+[id*="squad"] {
+  z-index: 999999 !important;
+  position: fixed !important;
+  pointer-events: auto !important;
+}
+
+/* Squad modal overlay */
+.squad-modal .squad-overlay,
+.squad-payment-modal .squad-overlay,
+[class*="squad"][class*="overlay"] {
+  background: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  z-index: 999998 !important;
+  pointer-events: auto !important;
+}
+
+/* Squad modal content */
+.squad-modal .squad-content,
+.squad-payment-modal .squad-content,
+[class*="squad"][class*="content"] {
+  z-index: 999999 !important;
+  pointer-events: auto !important;
+  position: relative !important;
+}
+
+/* Squad iframe fix */
+.squad-modal iframe,
+.squad-payment-modal iframe,
+[class*="squad"] iframe {
+  z-index: 999999 !important;
+  pointer-events: auto !important;
+  position: relative !important;
+}
+
+/* Prevent body scroll when Squad modal is open */
+body.squad-modal-open {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+}
+
+/* Additional Squad element fixes */
+div[id^="squad"],
+div[class*="squad"],
+iframe[src*="squad"] {
+  z-index: 999999 !important;
+  pointer-events: auto !important;
+}
+
+/* Floating Telegram Support Button */
+.telegram-support-btn {
+  position: fixed;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #0088cc, #0066aa);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 136, 204, 0.4);
+  z-index: 1000;
+  user-select: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 3s ease;
+  animation: telegram-float 3s ease-in-out infinite;
+  cursor: grab;
+}
+
+/* Telegram visibility states */
+.telegram-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.telegram-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.telegram-support-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 136, 204, 0.6);
+}
+
+.telegram-support-btn:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+/* Telegram floating animation */
+@keyframes telegram-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-2px) rotate(1deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-1px) rotate(-1deg);
+  }
+}
+
+/* Mobile responsiveness for telegram button */
+@media (max-width: 640px) {
+  .telegram-support-btn {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .telegram-support-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+}

@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buy TikTok Coins</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d0d0d;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 30px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #ccc;
+      font-size: 1.1em;
+    }
+
+    .btn-primary {
+      background-color: #7E191B;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #A71D22;
+    }
+
+    .form-popup {
+      margin-top: 30px;
+      width: 90%;
+      max-width: 400px;
+      background: #1a1a1a;
+      border-radius: 10px;
+      padding: 25px;
+      display: none;
+      box-shadow: 0 0 20px rgba(126, 25, 27, 0.5);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: none;
+      background: #2a2a2a;
+      color: white;
+      font-size: 1em;
+    }
+
+    input:focus {
+      outline: none;
+      border: 2px solid #7E191B;
+    }
+
+    .price-display {
+      margin-top: 10px;
+      font-size: 1.2em;
+      color: #00ff99;
+      font-weight: bold;
+    }
+
+    .footer {
+      margin-top: 60px;
+      color: #777;
+      font-size: 0.9em;
+      padding-bottom: 30px;
+    }
+
+    #confirmation {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background: #1a1a1a;
+      border-radius: 10px;
+      margin-top: 30px;
+      color: #00ff99;
+      font-size: 1.2em;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Get TikTok Coins Instantly</h1>
+    <p>Buy coins easily in Naira. Support creators, boost engagement.</p>
+    <button class="btn-primary" onclick="showForm()">Get Coin</button>
+  </header>
+
+  <div class="form-popup" id="coinForm">
+    <div class="form-group">
+      <label for="username">TikTok Username</label>
+      <input type="text" id="username" placeholder="@yourusername" />
+    </div>
+
+    <div class="form-group">
+      <label for="coins">Number of Coins</label>
+      <input type="number" id="coins" placeholder="e.g. 200" oninput="calculatePrice()" />
+    </div>
+
+    <div class="price-display" id="price">Price: ₦0.00</div>
+
+    <button class="btn-primary" onclick="payWithSquad()">Buy Now</button>
+  </div>
+
+  <div id="confirmation">✅ Payment successful! Your order has been placed.</div>
+
+  <div class="footer">
+    &copy; 2025 YourCoinShop. All rights reserved.
+  </div>
+
+  <!-- SquadCo JS SDK -->
+  <script src="https://checkout.squadco.com/widget/squad.min.js"></script>
+
+  <script>
+    function showForm() {
+      document.getElementById('coinForm').style.display = 'block';
+    }
+
+    function calculatePrice() {
+      const coins = document.getElementById('coins').value;
+      const rate = 1.5;
+      const price = coins ? (coins * rate).toFixed(2) : 0;
+      document.getElementById('price').innerText = `Price: ₦${price}`;
+    }
+
+    function payWithSquad() {
+      const username = document.getElementById('username').value.trim();
+      const coins = document.getElementById('coins').value;
+      const rate = 1.5;
+      const amount = coins * rate;
+
+      if (!username || !coins || coins <= 0) {
+        alert("Please enter a valid username and coin amount.");
+        return;
+      }
+
+      const customerEmail = `${username.replace('@', '')}@yourcoinshop.fake`;
+
+      SquadCheckout({
+        key: process.env.SQUADCO_PUBLIC_KEY || "YOUR_SQUADCO_PUBLIC_KEY_HERE", // Use environment variable
+        amount: amount * 100,
+        currency_code: "NGN",
+        email: customerEmail,
+        transaction_ref: "tiktok_" + new Date().getTime(),
+        onClose: function () {
+          alert("Payment closed.");
+        },
+        onSuccess: function () {
+          document.getElementById('coinForm').style.display = 'none';
+          document.getElementById('confirmation').style.display = 'block';
+        },
+      });
+    }
+  </script>
+
+</body>
+</html>

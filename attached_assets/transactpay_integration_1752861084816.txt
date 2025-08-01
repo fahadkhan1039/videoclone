@@ -1,0 +1,135 @@
+
+📌 INTEGRATE TRANSACTPAY NIGERIA PAYMENT GATEWAY INTO COINSTORE.NG
+
+Hello Replit,
+
+Please help me add TransactPay Nigeria as a payment gateway for my Coinstore.ng project.
+
+👇 DO EVERYTHING BELOW EXACTLY AS DESCRIBED:
+
+==========================================
+✅ STEP 1: Create or open backend using Node.js
+==========================================
+
+➡️ Create a file named: index.js
+➡️ Paste the code below into that file:
+
+----------------- START OF CODE -----------------
+
+const express = require("express");
+const axios = require("axios");
+const bodyParser = require("body-parser");
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+
+// TransactPay API Keys
+const PUBLIC_KEY = "PGW-PUBLICKEY-4C4C8D90E4C74F2F89843D35E946E883";
+const SECRET_KEY = "PGW-SECRETKEY-4C8F30A579824B0589685FEA4AD2F411";
+
+// Test homepage with payment form
+app.get("/", (req, res) => {
+  res.send(\`
+    <h2>Coinstore.ng - TransactPay Test</h2>
+    <form method="POST" action="/pay">
+      <label>Email: <input name="email" /></label><br />
+      <label>Amount (₦): <input name="amount" /></label><br />
+      <button type="submit">Pay Now</button>
+    </form>
+  \`);
+});
+
+// Handle payment initiation
+app.post("/pay", async (req, res) => {
+  const { email, amount } = req.body;
+
+  const payload = {
+    email,
+    amount,
+    currency: "NGN",
+    callback_url: "https://coinstore.ng/success", // adjust if needed
+  };
+
+  try {
+    const response = await axios.post(
+      "https://api.transactpay.ai/v1/pay",
+      payload,
+      {
+        headers: {
+          Authorization: \`Bearer \${SECRET_KEY}\`,
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
+    const paymentUrl = response.data?.data?.authorization_url;
+    if (paymentUrl) {
+      return res.redirect(paymentUrl);
+    } else {
+      res.status(500).send("Payment link could not be generated.");
+    }
+  } catch (error) {
+    console.error("Payment error:", error?.response?.data || error.message);
+    res.status(500).send("An error occurred during payment initiation.");
+  }
+});
+
+// Webhook to receive payment confirmation
+app.post("/api/webhook/transactpay", (req, res) => {
+  const eventData = req.body;
+
+  console.log("🔔 Webhook received from TransactPay:", eventData);
+
+  if (eventData.status === "success") {
+    console.log(\`✅ Transaction \${eventData.tx_ref} confirmed for \${eventData.amount}\`);
+    // Update database or wallet here
+  }
+
+  res.sendStatus(200);
+});
+
+app.listen(PORT, () => {
+  console.log(\`Server running at http://localhost:\${PORT}\`);
+});
+
+----------------- END OF CODE -----------------
+
+==========================================
+✅ STEP 2: Add these dependencies in package.json
+==========================================
+
+You can run this in the Shell:
+
+npm install express axios body-parser
+
+OR add this to package.json manually:
+{
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.7",
+    "body-parser": "^1.20.2"
+  }
+}
+
+==========================================
+✅ STEP 3: SET WEBHOOK IN TRANSACTPAY DASHBOARD
+==========================================
+
+Webhook URL to paste:
+https://YOUR-REPL-URL.repl.co/api/webhook/transactpay
+
+(Replace with your actual Replit domain)
+
+==========================================
+✅ STEP 4: TESTING
+==========================================
+
+1. Visit home page
+2. Enter email + amount
+3. Press “Pay Now”
+4. You'll be redirected to TransactPay
+5. Webhook will auto-update backend when paid
+
+That’s all! Thank you 🙏
